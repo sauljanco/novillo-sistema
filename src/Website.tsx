@@ -64,7 +64,6 @@ export function Website() {
       <section className="site-hero" id="inicio" aria-labelledby="site-hero-title">
         <div className="site-container site-hero-grid">
           <div className="site-hero-copy">
-            <span className="site-eyebrow"><i /> NOVILLO GRILL · SACABA</span>
             <h1 id="site-hero-title">El sabor de la <em>parrilla.</em></h1>
             <p>Cortes a la parrilla para disfrutar y compartir en Sacaba.</p>
             <div className="site-hero-actions"><a className="site-button" href="#menu">Ver menú <span aria-hidden="true">↗</span></a><a className="site-button-outline" href="#ubicacion">Cómo llegar <span aria-hidden="true">↗</span></a></div>

@@ -60,10 +60,14 @@ export function Operations() {
 
 function OperationsWithAuth() {
   const session = neonAuth!.useSession()
-  const [mode, setMode] = useState<'sign-in' | 'sign-up' | 'verify'>(new URLSearchParams(location.search).has('registro') ? 'sign-up' : 'sign-in')
+  const [mode, setMode] = useState<'sign-in' | 'sign-up' | 'verify' | 'forgot' | 'reset'>(() => {
+    const params = new URLSearchParams(location.search)
+    return params.has('restablecer') || params.has('token') ? 'reset' : params.has('registro') ? 'sign-up' : 'sign-in'
+  })
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [confirmPassword, setConfirmPassword] = useState('')
   const [otp, setOtp] = useState('')
   const [message, setMessage] = useState('')
   const [staff, setStaff] = useState<Staff | null>(null)
@@ -152,6 +156,34 @@ function OperationsWithAuth() {
       else if (mode === 'sign-up') { setMode('verify'); setMessage('Revisa tu correo e ingresa el código de verificación.') }
       else setMessage('')
     } catch { setMessage('No se pudo conectar con Neon Auth.') }
+    finally { setBusy(false) }
+  }
+
+  async function requestPasswordReset(event: React.FormEvent) {
+    event.preventDefault(); setBusy(true); setMessage('')
+    try {
+      const result = await neonAuth!.requestPasswordReset({
+        email: email.trim(),
+        redirectTo: `${location.origin}/?vista=operacion&restablecer=1`,
+      })
+      setMessage(result.error ? (result.error.message ?? 'No se pudo enviar el enlace. Inténtalo de nuevo.') : 'Si el correo tiene una cuenta, recibirás un enlace para restablecer la contraseña.')
+    } catch { setMessage('No se pudo conectar con Neon Auth. Inténtalo de nuevo.') }
+    finally { setBusy(false) }
+  }
+
+  async function resetPassword(event: React.FormEvent) {
+    event.preventDefault()
+    if (password !== confirmPassword) { setMessage('Las contraseñas no coinciden.'); return }
+    const token = new URLSearchParams(location.search).get('token')
+    if (!token) { setMessage('El enlace no es válido o ya venció. Solicita uno nuevo.'); return }
+    setBusy(true); setMessage('')
+    try {
+      const result = await neonAuth!.resetPassword({ newPassword: password, token })
+      if (result.error) { setMessage('No se pudo restablecer la contraseña. Solicita un enlace nuevo.'); return }
+      history.replaceState(null, '', '/?vista=operacion')
+      setPassword(''); setConfirmPassword(''); setMode('sign-in')
+      setMessage('Contraseña actualizada. Ya puedes ingresar.')
+    } catch { setMessage('No se pudo conectar con Neon Auth. Inténtalo de nuevo.') }
     finally { setBusy(false) }
   }
 
@@ -255,6 +287,17 @@ function OperationsWithAuth() {
     finally { setBusy(false) }
   }
 
+  if (mode === 'reset') {
+    const token = new URLSearchParams(location.search).get('token')
+    return <section className="auth-screen">{authThemeButton}<div className="auth-card"><div className="auth-brand"><BrandLogo /><span>NOVILLO GRILL</span></div><span className="section-kicker">ACCESO AL SISTEMA</span><h2>Nueva contraseña</h2>
+      {token ? <><p className="auth-intro">Elige una contraseña nueva para tu cuenta.</p><form onSubmit={resetPassword} className="auth-form"><label>Nueva contraseña<input required type="password" minLength={8} autoComplete="new-password" value={password} onChange={(event) => setPassword(event.target.value)} /></label><label>Confirmar contraseña<input required type="password" minLength={8} autoComplete="new-password" value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} /></label><button disabled={busy}>Guardar contraseña</button></form></> : <p className="auth-intro">El enlace no es válido o ya venció. Solicita uno nuevo.</p>}
+      <button type="button" className="text-button" onClick={() => { history.replaceState(null, '', '/?vista=operacion'); setMode('forgot'); setPassword(''); setConfirmPassword(''); setMessage('') }}>Solicitar otro enlace</button>{message && <p role="alert">{message}</p>}
+    </div></section>
+  }
+  if (mode === 'forgot') return <section className="auth-screen">{authThemeButton}<div className="auth-card"><div className="auth-brand"><BrandLogo /><span>NOVILLO GRILL</span></div><span className="section-kicker">ACCESO AL SISTEMA</span><h2>Recuperar contraseña</h2><p className="auth-intro">Te enviaremos un enlace al correo de tu cuenta.</p>
+    <form onSubmit={requestPasswordReset} className="auth-form"><label>Correo<input required type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} /></label><button disabled={busy}>Enviar enlace</button></form>
+    <button type="button" className="text-button" onClick={() => { history.replaceState(null, '', '/?vista=operacion'); setMode('sign-in'); setMessage('') }}>Volver a ingresar</button>{message && <p role="status">{message}</p>}
+  </div></section>
   if (session.isPending) return <section className="auth-screen">{authThemeButton}<div className="auth-card"><p>Comprobando sesión…</p></div></section>
   if (!session.data?.user) return <section className="auth-screen">{authThemeButton}<div className="auth-card"><div className="auth-brand"><BrandLogo /><span>NOVILLO GRILL</span></div><span className="section-kicker">SISTEMA DE GESTIÓN</span><h2>Bienvenido de nuevo</h2><p className="auth-intro">Ingresa para continuar con la operación del restaurante.</p>
     <form onSubmit={login} className="auth-form">
@@ -267,6 +310,7 @@ function OperationsWithAuth() {
     </form>
     {mode === 'verify' && <button className="text-button" disabled={!email} onClick={async () => { const result = await neonAuth!.emailOtp.sendVerificationOtp({ email, type: 'email-verification' }); setMessage(result.error ? (result.error.message ?? 'No se pudo reenviar') : 'Código enviado otra vez.') }}>Reenviar código</button>}
     <button className="text-button" onClick={() => { setMode(mode === 'sign-in' ? 'sign-up' : 'sign-in'); setMessage('') }}>{mode === 'sign-in' ? 'Crear cuenta' : 'Ya tengo cuenta'}</button>
+    {mode === 'sign-in' && <button type="button" className="text-button" onClick={() => { setMode('forgot'); setPassword(''); setMessage('') }}>Olvidé mi contraseña</button>}
     {mode === 'sign-in' && <button className="text-button" onClick={() => { setMode('verify'); setMessage('Solicita un código si no lo recibiste.') }}>Verificar mi correo</button>}
     {message && <p role="alert">{message}</p>}
   </div></section>
