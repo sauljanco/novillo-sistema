@@ -132,3 +132,119 @@
   .site-button,.site-button-outline { gap:10px; padding:11px 13px; font-size:11px; }
   .site-intro h2,.site-visit h2 { font-size:46px; }
 }
+
+/* Portada Novillo Grill: identidad morada, composición editorial y carta legible. */
+.site { --site-ink:#18121e; --site-red:#4f018b; --site-amber:#fe8802; --site-paper:#f8f6fa; --site-line:#e9e1ee; color:var(--site-ink); background:var(--site-paper); }
+.site-container { width:min(100% - 64px,1280px); }
+.site-header { border-color:var(--site-line); background:#f8f6faf2; backdrop-filter:blur(20px); }
+.site-header-inner { min-height:78px; }
+.site-brand { font-size:16px; letter-spacing:.06em; }
+.site-brand .novillo-logo { width:53px; height:53px; padding:0; border-radius:0; background:transparent; mix-blend-mode:multiply; }
+.site-brand small { color:#756a7c; letter-spacing:.14em; }
+.site-nav a { color:#5f5665; }
+.site-nav a:hover,.site-footer a:hover { color:var(--site-red); }
+.site-access { min-height:43px; border-radius:5px; background:var(--site-ink); }
+.site-access:hover { background:var(--site-red); }
+.site-menu-toggle { border-color:#d9cfe1; border-radius:5px; }
+
+.site-hero { overflow:hidden; padding:0; background:radial-gradient(ellipse at 76% 31%,#3d1755 0,#1a1022 45%,#100d15 100%); color:#faf6fc; }
+.site-hero-grid { grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr); min-height:635px; gap:clamp(38px,5vw,86px); padding-block:50px; }
+.site-eyebrow { color:#ffb86c; }
+.site-eyebrow i { background:var(--site-amber); }
+.site-hero-copy { padding:22px 0; }
+.site-hero-copy h1 { max-width:650px; margin:27px 0 21px; font-size:clamp(68px,6.3vw,104px); line-height:.99; letter-spacing:-.055em; }
+.site-hero-copy h1 em { display:block; color:#dda1ff; }
+.site-hero-copy>p { max-width:440px; margin:0; color:#d2c6d7; font-size:15px; line-height:1.8; }
+.site-hero-actions { margin:36px 0 62px; }
+.site-button,.site-button-outline { min-height:49px; border-radius:5px; }
+.site-button { background:var(--site-red); }
+.site-button:hover { background:#6907af; }
+.site-hero .site-button { background:var(--site-amber); color:#211322!important; }
+.site-hero .site-button:hover { background:#ff9f2e; }
+.site-hero .site-button-outline { border-color:#776581; color:#f4ebf7; }
+.site-hero .site-button-outline:hover { border-color:#e8d6f2; background:#ffffff12; }
+.site-hero-note { color:#a99aaf; font-size:10px; letter-spacing:.15em; }
+.site-note-line { background:#ae77c8; }
+.site-hero-visual { min-height:535px; border:1px solid #eadff0; border-radius:8px; background:radial-gradient(circle at 52% 46%,#fff 0,#f7eef9 51%,#e7d7ef 100%); box-shadow:0 30px 80px #0004; }
+.site-hero-glow { width:72%; border-radius:50%; background:radial-gradient(circle,#f9ae5740,transparent 70%); }
+.site-hero-orbit { position:absolute; width:79%; aspect-ratio:1; border:1px solid #6d278c33; border-radius:50%; box-shadow:0 0 0 47px #6d278c0a,0 0 0 94px #6d278c07; }
+.site-hero-logo { position:relative; width:min(88%,450px); mix-blend-mode:multiply; filter:drop-shadow(0 12px 20px #2b0d2c19); }
+.site-hero-visual-footer { right:26px; bottom:23px; left:26px; justify-content:center; gap:12px; border-top:1px solid #d6c6dc; padding-top:13px; color:#584461; text-align:center; }
+
+.site-intro { padding:105px 0 110px; border:0; }
+.site-intro-grid { grid-template-columns:minmax(0,1fr) minmax(0,.78fr); gap:13%; align-items:center; }
+.site-intro h2,.site-visit h2 { max-width:650px; font-size:clamp(54px,5.3vw,78px); line-height:1.04; letter-spacing:-.044em; }
+.site-intro h2 em,.site-visit h2 em { color:var(--site-red); }
+.site-intro-copy { padding-top:24px; }
+.site-intro-copy p { color:#655b6b; font-size:15px; line-height:1.95; }
+.site-intro-copy a { color:var(--site-red); border-color:var(--site-red); }
+
+.site-menu-section { padding:100px 0 105px; background:#15101b; }
+.site-menu-section .site-section-label { color:#d89ef8; }
+.site-section-heading h2 { font-size:clamp(53px,5.5vw,78px); letter-spacing:-.04em; }
+.site-section-heading p { color:#b9acbf; }
+.site-menu-number { color:#907c9b; }
+.site-menu-categories { margin:40px 0 25px; padding:0 0 12px; scrollbar-color:#6a497d transparent; }
+.site-menu-categories button { min-height:40px; border-color:#55465d; border-radius:5px; color:#c6b8cf; }
+.site-menu-categories button:hover { border-color:#a25fc4; }
+.site-menu-categories button.active { background:var(--site-red); border-color:#840edc; }
+.site-menu-list { gap:1px 36px; border-top:1px solid #45364c; }
+.site-menu-item { min-height:102px; padding:17px 0; border:0; border-bottom:1px solid #45364c; border-radius:0; background:transparent; }
+.site-menu-thumb { width:66px; height:66px; border:1px solid #5a4266; border-radius:4px; background:linear-gradient(145deg,#532269,#27152f); color:#e8baf8; font-family:'DM Serif Display',Georgia,serif; font-size:17px; }
+.site-menu-item-copy { flex:1; min-width:0; }
+.site-menu-item h3 { color:#fcf8fd; font-size:14px; }
+.site-menu-item p { color:#aa9ab3; }
+.site-menu-item>strong { color:#ffa442; font-size:14px; }
+.site-menu-footnote { color:#a99ab1; }
+
+.site-visit { padding:110px 0; background:#f1edf4; }
+.site-visit-grid { grid-template-columns:minmax(0,1fr) minmax(0,.85fr); gap:11%; }
+.site-visit p { color:#665a6c; font-size:15px; }
+.site-visit-art { min-height:350px; border-radius:7px; background:radial-gradient(circle at 100% 0,#7620ae 0,#4f018b 43%,#28083e 100%); }
+.site-visit-art:after { border-color:#ffffff36; box-shadow:0 0 0 49px #ffffff0b,0 0 0 98px #ffffff08; }
+.site-visit-art span { color:#f7be79; }
+.site-visit-art i { background:var(--site-amber); }
+.site-footer { background:#100d15; }
+.site-footer-brand .novillo-logo { border-radius:3px; background:#f7f2f7; }
+.site-footer-inner>small { border-color:#34283b; }
+
+@media(max-width:1000px) {
+  .site-hero-grid { gap:4%; min-height:560px; }
+  .site-hero-visual { min-height:460px; }
+}
+@media(max-width:760px) {
+  .site-container { width:min(100% - 36px,620px); }
+  .site-header-inner { min-height:70px; }
+  .site-brand { font-size:13px; }
+  .site-brand .novillo-logo { width:43px; height:43px; }
+  .site-access { min-height:41px; }
+  .site-nav { background:var(--site-paper); }
+  .site-hero-grid,.site-intro-grid,.site-visit-grid { grid-template-columns:1fr; gap:35px; }
+  .site-hero-grid { padding-block:65px 34px; }
+  .site-hero-copy { padding:0; }
+  .site-hero-copy h1 { margin:21px 0 17px; font-size:clamp(57px,10vw,75px); }
+  .site-hero-copy>p { font-size:14px; }
+  .site-hero-actions { margin:27px 0 38px; }
+  .site-hero-visual { min-height:420px; }
+  .site-intro,.site-visit { padding:75px 0; }
+  .site-intro-copy { padding:0; }
+  .site-menu-section { padding:75px 0 83px; }
+  .site-menu-list { grid-template-columns:1fr; }
+  .site-menu-categories { margin-top:30px; }
+}
+@media(max-width:420px) {
+  .site-container { width:calc(100% - 30px); }
+  .site-brand { font-size:12px; }
+  .site-brand .novillo-logo { width:38px; height:38px; }
+  .site-hero-grid { padding-top:52px; }
+  .site-hero-copy h1 { font-size:clamp(51px,13vw,60px); }
+  .site-hero-visual { min-height:340px; }
+  .site-hero-visual-footer { right:16px; left:16px; font-size:8px; }
+  .site-hero-visual-footer span:first-child { max-width:180px; }
+  .site-intro h2,.site-visit h2,.site-section-heading h2 { font-size:clamp(49px,12vw,60px); }
+  .site-menu-item { gap:12px; min-height:88px; }
+  .site-menu-thumb { width:55px; height:55px; }
+  .site-menu-item h3,.site-menu-item>strong { font-size:12px; }
+  .site-visit-art { min-height:290px; padding:27px; }
+}
+@media(prefers-reduced-motion:reduce) { .site *, .site *::before, .site *::after { transition:none!important; } }
