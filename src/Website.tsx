@@ -14,6 +14,7 @@ type Product = {
 
 const locationUrl = 'https://www.google.com/maps/search/?api=1&query=Av+Villazon+entre+Padilla+y+Benemeritos+de+la+Patria+Sacaba+Cochabamba'
 const money = (cents: number) => `Bs ${(cents / 100).toFixed(2)}`
+const hasUsefulPresentation = (value: string) => Boolean(value.trim()) && !/^(plato|nada|ninguna?|sin presentaci[oó]n)$/i.test(value.trim())
 
 export function Website() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -80,7 +81,7 @@ export function Website() {
       <section className="site-menu-section" id="menu" aria-labelledby="site-menu-title"><div className="site-container"><div className="site-section-heading"><div><span className="site-section-label">LA CARTA</span><h2 id="site-menu-title">Hecho para disfrutar.</h2><p>Platos y bebidas disponibles · Precios en bolivianos.</p></div><span className="site-menu-number">NOVILLO GRILL / MENÚ</span></div>
         {menuState === 'loading' && <p className="site-menu-message" role="status">Cargando menú…</p>}
         {menuState === 'error' && <p className="site-menu-message" role="alert">El menú no está disponible en este momento.</p>}
-        {menuState === 'ready' && <><div className="site-menu-categories" role="group" aria-label="Categorías del menú">{categories.map((name) => <button key={name} type="button" className={name === category ? 'active' : ''} aria-pressed={name === category} onClick={() => setCategory(name)}>{name}</button>)}</div><div className="site-menu-list">{shownProducts.map((product) => <article className="site-menu-item" key={product.id}><div className="site-menu-thumb">{product.image_url ? <img src={product.image_url} alt="" loading="lazy" /> : <span aria-hidden="true">NG</span>}</div><div className="site-menu-item-copy"><h3>{product.name}</h3>{product.presentation && <p>{product.presentation}</p>}</div><strong>{money(product.price_cents)}</strong></article>)}{shownProducts.length === 0 && <p className="site-menu-empty">Próximamente en esta categoría.</p>}</div></>}
+        {menuState === 'ready' && <><div className="site-menu-categories" role="group" aria-label="Categorías del menú">{categories.map((name) => <button key={name} type="button" className={name === category ? 'active' : ''} aria-pressed={name === category} onClick={() => setCategory(name)}>{name}</button>)}</div><div className="site-menu-list">{shownProducts.map((product) => <article className="site-menu-item" key={product.id}><div className="site-menu-thumb">{product.image_url ? <img src={product.image_url} alt="" loading="lazy" /> : <span aria-hidden="true">NG</span>}</div><div className="site-menu-item-copy"><h3>{product.name}</h3>{hasUsefulPresentation(product.presentation) && <p>{product.presentation}</p>}</div><strong>{money(product.price_cents)}</strong></article>)}{shownProducts.length === 0 && <p className="site-menu-empty">Próximamente en esta categoría.</p>}</div></>}
         <p className="site-menu-footnote">Los cortes incluyen un entremés y buffet de guarniciones y ensaladas.</p>
       </div></section>
 
