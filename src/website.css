@@ -423,3 +423,17 @@
   .site .site-button,.site .site-button-outline { min-height:48px; gap:9px; padding:5px 5px 5px 13px; font-size:12px; }
   .site .site-button .site-action-icon,.site .site-button-outline .site-action-icon { width:34px; height:34px; }
 }
+
+/* Una tarjeta por producto; cada presentación conserva su precio. */
+.site-menu-item--variants { grid-template-rows:43% minmax(0,1fr) auto; }
+.site-menu-item--variants .site-menu-item-copy { align-self:center; }
+.site-menu-price-list { display:grid; gap:0; align-self:end; min-width:0; padding:0 15px 13px; }
+.site-menu-price-list>div { display:flex; align-items:baseline; justify-content:space-between; gap:7px; border-top:1px solid #ffffff18; padding:5px 0; line-height:1.2; }
+.site-menu-price-list span { min-width:0; overflow:hidden; color:#d2c3dc; font-size:11px; text-overflow:ellipsis; white-space:nowrap; }
+.site-menu-price-list strong { flex:none; color:#ffab66; font-size:12px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+@media(max-width:420px) {
+  .site-menu-item--variants { grid-template-rows:37% minmax(0,1fr) auto; }
+  .site-menu-price-list { padding:0 10px 8px; }
+  .site-menu-price-list>div { padding:3px 0; }
+  .site-menu-price-list span,.site-menu-price-list strong { font-size:11px; }
+}
