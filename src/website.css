@@ -388,3 +388,38 @@
   .site-menu-item>strong { padding:0 10px 9px; font-size:12px; }
   .site-menu-thumb { font-size:21px; }
 }
+
+/* Acciones principales: un solo lenguaje visual en portada y navegación. */
+.site .site-access,.site .site-button,.site .site-button-outline {
+  display:inline-flex; align-items:center; justify-content:space-between; gap:18px;
+  min-height:60px; padding:9px 10px 9px 24px; border:1px solid transparent;
+  border-radius:999px; font-size:14px; font-weight:800; letter-spacing:-.01em;
+  line-height:1.2; white-space:nowrap; text-decoration:none;
+  transition:background-color .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease;
+}
+.site .site-action-icon { display:grid; place-items:center; flex:none; width:40px; height:40px; border-radius:50%; transition:transform .2s ease,background-color .2s ease; }
+.site .site-action-icon svg { display:block; width:18px; height:18px; }
+.site .site-access { min-height:46px; gap:12px; padding:5px 6px 5px 19px; background:#f4eafc; color:#281233!important; box-shadow:0 6px 20px #0002; }
+.site .site-access .site-action-icon { width:34px; height:34px; background:#4b176a; color:#fff; }
+.site .site-access:hover { background:#fff; color:#281233!important; box-shadow:0 9px 26px #0003; transform:translateY(-2px); }
+.site .site-hero .site-button { background:#ff9437; color:#23121c!important; box-shadow:0 12px 28px #0004; }
+.site .site-hero .site-button .site-action-icon { background:#291422; color:#fff; }
+.site .site-hero .site-button:hover { background:#ffad5d; box-shadow:0 16px 34px #0005; transform:translateY(-2px); }
+.site .site-hero .site-button-outline { border-color:#ffffff85; background:#1a1020cc; color:#fff; backdrop-filter:blur(10px); }
+.site .site-hero .site-button-outline .site-action-icon { background:#ffffff24; color:#fff; }
+.site .site-hero .site-button-outline:hover { border-color:#fff; background:#35213e; box-shadow:0 12px 28px #0004; transform:translateY(-2px); }
+.site .site-visit .site-button { background:#611299; color:#fff!important; box-shadow:0 10px 24px #64199b35; }
+.site .site-visit .site-button .site-action-icon { background:#fff; color:#59128d; }
+.site .site-visit .site-button:hover { background:#4d0d7c; box-shadow:0 15px 30px #64199b45; transform:translateY(-2px); }
+.site .site-access:hover .site-action-icon,.site .site-button:hover .site-action-icon,.site .site-button-outline:hover .site-action-icon { transform:translate(2px,-2px); }
+.site .site-access:active,.site .site-button:active,.site .site-button-outline:active { transform:translateY(0) scale(.98); }
+@media(max-width:760px) {
+  .site .site-access { min-height:44px; padding:5px 5px 5px 14px; font-size:11px; }
+  .site .site-access .site-action-icon { width:32px; height:32px; }
+  .site .site-button,.site .site-button-outline { min-height:52px; gap:12px; padding:6px 7px 6px 17px; font-size:12px; }
+  .site .site-button .site-action-icon,.site .site-button-outline .site-action-icon { width:36px; height:36px; }
+}
+@media(max-width:420px) {
+  .site .site-button,.site .site-button-outline { min-height:48px; gap:9px; padding:5px 5px 5px 13px; font-size:12px; }
+  .site .site-button .site-action-icon,.site .site-button-outline .site-action-icon { width:34px; height:34px; }
+}

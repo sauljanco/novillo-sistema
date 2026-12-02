@@ -16,6 +16,7 @@ const locationUrl = 'https://www.google.com/maps/place/Novillo+Grill/@-17.400319
 const mapEmbedUrl = 'https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d585.5860599637468!2d-66.0399457!3d-17.4003195!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x93e37b00263631c7%3A0x5c94dc7590b102c1!2sNovillo%20Grill!5e1!3m2!1ses-419!2sbo!4v1796184599637!5m2!1ses-419!2sbo'
 const money = (cents: number) => `Bs ${(cents / 100).toFixed(2)}`
 const hasUsefulPresentation = (value: string) => Boolean(value.trim()) && !/^(plato|nada|ninguna?|sin presentaci[oó]n)$/i.test(value.trim())
+const ActionArrow = () => <span className="site-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M5 19 19 5M8 5h11v11" /></svg></span>
 
 export function Website() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -54,7 +55,7 @@ export function Website() {
           <a href="#ubicacion" onClick={closeNav}>Ubicación</a>
         </nav>
         <div className="site-header-actions">
-          <a className="site-access" href="/?vista=operacion">Acceder <span className="site-access-long">al sistema</span> <span aria-hidden="true">↗</span></a>
+          <a className="site-access" href="/?vista=operacion"><span>Acceder <span className="site-access-long">al sistema</span></span><ActionArrow /></a>
           <button className="site-menu-toggle" type="button" aria-label={menuOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'} aria-controls="site-navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}><span /><span /><span /></button>
         </div>
       </div>
@@ -66,7 +67,7 @@ export function Website() {
           <div className="site-hero-copy">
             <h1 id="site-hero-title">El sabor de la <em>parrilla.</em></h1>
             <p>Cortes a la parrilla para disfrutar y compartir en Sacaba.</p>
-            <div className="site-hero-actions"><a className="site-button" href="#menu">Ver menú <span aria-hidden="true">↗</span></a><a className="site-button-outline" href="#ubicacion">Cómo llegar <span aria-hidden="true">↗</span></a></div>
+            <div className="site-hero-actions"><a className="site-button" href="#menu"><span>Ver menú</span><ActionArrow /></a><a className="site-button-outline" href="#ubicacion"><span>Cómo llegar</span><ActionArrow /></a></div>
           </div>
         </div>
       </section>
@@ -82,7 +83,7 @@ export function Website() {
         <p className="site-menu-footnote">Los cortes incluyen un entremés y buffet de guarniciones y ensaladas.</p>
       </div></section>
 
-      <section className="site-visit" id="ubicacion" aria-labelledby="site-visit-title"><div className="site-container site-visit-grid"><div><span className="site-section-label">ENCUÉNTRANOS</span><h2 id="site-visit-title">Ubicación</h2><p>Av. Villazón, entre Padilla y Beneméritos de la Patria<br />Sacaba, Cochabamba</p><a className="site-button" href={locationUrl} target="_blank" rel="noopener noreferrer">Abrir en Google Maps <span aria-hidden="true">↗</span></a></div><div className="site-map"><iframe src={mapEmbedUrl} title="Ubicación de Novillo Grill en Google Maps" loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen /></div></div></section>
+      <section className="site-visit" id="ubicacion" aria-labelledby="site-visit-title"><div className="site-container site-visit-grid"><div><span className="site-section-label">ENCUÉNTRANOS</span><h2 id="site-visit-title">Ubicación</h2><p>Av. Villazón, entre Padilla y Beneméritos de la Patria<br />Sacaba, Cochabamba</p><a className="site-button" href={locationUrl} target="_blank" rel="noopener noreferrer"><span>Abrir en Google Maps</span><ActionArrow /></a></div><div className="site-map"><iframe src={mapEmbedUrl} title="Ubicación de Novillo Grill en Google Maps" loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen /></div></div></section>
     </main>
 
     <footer className="site-footer"><div className="site-container site-footer-inner"><div className="site-footer-brand"><BrandLogo /><span>NOVILLO GRILL<small>Sacaba, Cochabamba</small></span></div><small>© {new Date().getFullYear()} Novillo Grill</small></div></footer>
