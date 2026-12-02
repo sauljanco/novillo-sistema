@@ -65,11 +65,10 @@ export function Website() {
         <div className="site-container site-hero-grid">
           <div className="site-hero-copy">
             <span className="site-eyebrow"><i /> NOVILLO GRILL · SACABA</span>
-            <h1 id="site-hero-title">Parrilla para <em>compartir.</em></h1>
-            <p>Cortes a la parrilla, platos y bebidas para disfrutar en la mesa.</p>
+            <h1 id="site-hero-title">El sabor de la <em>parrilla.</em></h1>
+            <p>Cortes a la parrilla para disfrutar y compartir en Sacaba.</p>
             <div className="site-hero-actions"><a className="site-button" href="#menu">Ver menú <span aria-hidden="true">↗</span></a><a className="site-button-outline" href="#ubicacion">Cómo llegar <span aria-hidden="true">↗</span></a></div>
           </div>
-          <div className="site-hero-visual" aria-label="Identidad del restaurante Novillo Grill"><div className="site-hero-glow" /><span className="site-hero-orbit" aria-hidden="true" /><BrandLogo className="site-hero-logo" /></div>
         </div>
       </section>
 
