@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useState } from 'react'
+import { isAuthApiError } from '@neondatabase/auth'
 import { authorizedFetch, neonAuth } from './auth'
 import { AdminPanels, adminTabs } from './AdminPanels'
 import { BrandLogo } from './BrandLogo'
@@ -155,7 +156,13 @@ function OperationsWithAuth() {
       if (result.error) setMessage(result.error.message ?? 'No se pudo ingresar')
       else if (mode === 'sign-up') { setMode('verify'); setMessage('Revisa tu correo e ingresa el código de verificación.') }
       else setMessage('')
-    } catch { setMessage('No se pudo conectar con Neon Auth.') }
+    } catch (error) {
+      if (mode === 'sign-in' && (isAuthApiError(error) && error.status === 401 || error instanceof Error && /invalid email or password|invalid_credentials/i.test(error.message))) {
+        setMessage('Correo o contraseña incorrectos.')
+      } else {
+        setMessage('No se pudo completar el acceso. Comprueba tu conexión e inténtalo de nuevo.')
+      }
+    }
     finally { setBusy(false) }
   }
 
